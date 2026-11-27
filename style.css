@@ -1,0 +1,645 @@
+/* =========================================
+   Variables & Base Resets
+   ========================================= */
+:root {
+  --primary-color: #4caf50;
+  --primary-hover: #45a049;
+  --dark-green: #2c4c3b;
+  --darkest-green: #1a2e24;
+  --text-main: #333333;
+  --text-muted: #555555;
+  --bg-light: #f9fbf9;
+  --bg-card: #ffffff;
+  --max-width: 1200px;
+  --transition: 0.3s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================================
+   Shared Global Layouts (DRY Concept)
+   ========================================= */
+/* Unifies all section containers to center them and cap their width */
+.hero,
+.card-grid,
+.match-wrapper,
+.banner-content,
+.footer-container,
+.description-wrapper,
+.team-grid,
+.contact-wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Unifies all sections that require standard heavy padding */
+.plant_match_maker,
+.contact.banner,
+.cards,
+.company-description,
+.team,
+.contact-page-content {
+  padding: 5rem 5%;
+}
+
+/* Unifies Product Cards and Team Member Cards */
+.product-card,
+.team-member {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.product-card:hover,
+.team-member:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-image img,
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================
+   Buttons
+   ========================================= */
+.btn {
+  padding: 0.75rem 1.5rem;
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.primary-btn {
+  background-color: var(--primary-color);
+  color: white;
+}
+.primary-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.secondary-btn {
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+.secondary-btn:hover {
+  background-color: #f1f8f1;
+}
+
+/* =========================================
+   Header & Navigation
+   ========================================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background-color: var(--bg-card);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.icon img {
+  height: 50px;
+  border-radius: 50%;
+}
+
+.nav_items {
+  display: flex;
+  gap: 2rem;
+}
+.nav_items li a {
+  color: var(--text-main);
+  font-weight: 600;
+  position: relative;
+  transition: color var(--transition);
+}
+.nav_items li a:hover {
+  color: var(--primary-color);
+}
+.nav_items li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--primary-color);
+  transition: width var(--transition);
+}
+.nav_items li a:hover::after {
+  width: 100%;
+}
+
+/* =========================================
+   Universal Page Banners (About, Products, Contact)
+   ========================================= */
+.page-banner,
+.about-banner,
+.products-banner {
+  background-color: var(--dark-green);
+  padding: 6rem 5%;
+  text-align: center;
+}
+
+.page-banner .banner-text,
+.about-banner .banner-text,
+.products-banner .banner-text {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* Explicit heading format to fix "Get in Touch" & others */
+.page-banner h1,
+.about-banner h1,
+.products-banner h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--bg-card);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.page-banner p,
+.about-banner p,
+.products-banner p {
+  font-size: 1.2rem;
+  color: #d1e2d6;
+  line-height: 1.6;
+}
+
+/* =========================================
+   Home Page Sections
+   ========================================= */
+/* Hero */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rem 5%;
+  gap: 2rem;
+}
+.hero_content,
+.hero_image {
+  flex: 1;
+}
+.hero_content h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--dark-green);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.hero_content p {
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+.hero_cta {
+  display: flex;
+  gap: 1rem;
+}
+.hero_image {
+  display: flex;
+  justify-content: center;
+}
+.hero_image img {
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Plant Quiz */
+.plant_match_maker {
+  background-color: var(--dark-green);
+}
+.match-wrapper {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  background-color: #385c49;
+  padding: 3rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.match-info,
+.match-quiz {
+  flex: 1;
+}
+.match-info h2 {
+  font-size: 2.5rem;
+  color: var(--bg-card);
+  margin-bottom: 1rem;
+}
+.match-info p {
+  font-size: 1.1rem;
+  color: #d1e2d6;
+}
+.match-quiz {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 10px;
+}
+.quiz-question {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+.quiz-question label {
+  font-weight: 600;
+  color: var(--dark-green);
+  margin-bottom: 0.5rem;
+}
+.quiz-question select {
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  background-color: var(--bg-light);
+  cursor: pointer;
+}
+.quiz-question select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+.match-quiz .btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* Newsletter */
+.contact.banner {
+  background-color: #eef2ef;
+  border-top: 1px solid #d1e2d6;
+  text-align: center;
+}
+.banner-content h2 {
+  font-size: 2.2rem;
+  color: var(--dark-green);
+  margin-bottom: 1rem;
+}
+.banner-content p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+.subscribe-form {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.subscribe-form input {
+  flex: 1;
+  max-width: 350px;
+  padding: 0.8rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+.subscribe-form input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+/* Products Grid */
+.cards {
+  background-color: var(--bg-light);
+  padding-top: 4rem;
+}
+.cards-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.cards-header h2 {
+  font-size: 2.5rem;
+  color: var(--dark-green);
+  margin-bottom: 0.5rem;
+}
+.cards-header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+.card-image {
+  height: 250px;
+  background-color: #eef2ef;
+}
+.card-info {
+  padding: 1.5rem;
+  text-align: center;
+}
+.card-info h3 {
+  font-size: 1.4rem;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+.care-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.care-tags span {
+  background-color: #f1f8f1;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* =========================================
+   About Page Sections
+   ========================================= */
+.company-description {
+  background-color: var(--bg-card);
+}
+.description-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+}
+.description-text,
+.description-image {
+  flex: 1;
+}
+.description-text h2 {
+  font-size: 2.5rem;
+  color: var(--dark-green);
+  margin-bottom: 1.5rem;
+}
+.description-text p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+.description-image img {
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.team {
+  background-color: var(--bg-light);
+}
+.team-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.team-header h2 {
+  font-size: 2.5rem;
+  color: var(--dark-green);
+  margin-bottom: 0.5rem;
+}
+.team-header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+}
+.member-photo {
+  height: 300px;
+  background-color: #eef2ef;
+}
+.member-info {
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+.member-info h3 {
+  font-size: 1.5rem;
+  color: var(--text-main);
+  margin-bottom: 0.3rem;
+}
+.member-info .role {
+  display: block;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.member-info p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   Contact Page Sections
+   ========================================= */
+.contact-page-content {
+  background-color: var(--bg-light);
+}
+.contact-wrapper {
+  display: flex;
+  gap: 4rem;
+}
+.contact-form-container,
+.contact-info-container {
+  flex: 1;
+}
+.contact-form-container h2,
+.contact-info-container h2 {
+  color: var(--dark-green);
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+}
+
+.contact-form-container {
+  background-color: var(--bg-card);
+  padding: 3rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+.form-group {
+  margin-bottom: 1.5rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: var(--bg-light);
+  transition: border-color var(--transition);
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+.contact-form .btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.contact-details {
+  margin-bottom: 2rem;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+.map-container {
+  width: 100%;
+  height: 350px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  background-color: #eef2ef;
+}
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* =========================================
+   Footer Section
+   ========================================= */
+footer {
+  background-color: var(--darkest-green);
+  color: var(--bg-card);
+  padding: 4rem 5% 1rem;
+}
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+.footer-section {
+  flex: 1;
+  min-width: 200px;
+}
+.footer-section h3 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+.footer-section h4 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+.footer-section p,
+.footer-section a {
+  color: #b0c9b9;
+  transition: color var(--transition);
+}
+.footer-section li {
+  margin-bottom: 0.8rem;
+}
+.footer-section a:hover {
+  color: var(--primary-color);
+}
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid var(--dark-green);
+  padding-top: 1.5rem;
+  color: #7a9c86;
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   Master Responsive Adjustments
+   ========================================= */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .nav_items {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Stack all side-by-side flex layouts vertically */
+  .hero,
+  .match-wrapper,
+  .description-wrapper,
+  .contact-wrapper {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .hero_cta {
+    justify-content: center;
+  }
+
+  /* Shrink heavy padding on mobile cards */
+  .match-wrapper,
+  .contact-form-container {
+    padding: 2rem;
+  }
+
+  .subscribe-form {
+    flex-direction: column;
+    align-items: center;
+  }
+  .subscribe-form input,
+  .subscribe-form .btn {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}

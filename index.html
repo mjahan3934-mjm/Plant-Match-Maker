@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plant Match Maker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="icon">
+        <img src="images/logo.png" alt="" />
+      </div>
+      <nav>
+        <ul class="nav_items">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    
+    <main>
+      <section class="hero">
+        <div class="hero_content">
+          <h1>Find Your Perfect Plant Partner</h1>
+          <p>
+            Discover the ideal houseplants for your space, lighting, and
+            lifestyle. Take our quick matching quiz to bring the right green
+            into your home!
+          </p>
+          <div class="hero_cta">
+            <a href="#match-maker" class="btn primary-btn">Take the Quiz</a>
+            <a href="products.html" class="btn secondary-btn">Browse Plants</a>
+          </div>
+        </div>
+        <div class="hero_image">
+          <img src="/images/hero.jpg" alt="A beautiful collection of lush indoor plants" />
+        </div>
+      </section>
+
+      <section class="cards">
+        <div class="cards-header">
+          <h2>Top Plant Matches</h2>
+          <p>Hand-picked green friends looking for a good home.</p>
+        </div>
+
+        <div class="card-grid">
+          <div class="product-card">
+            <div class="card-image">
+              <img src="images/plant_01.jpg" alt="Lush Spider Plant in a white pot" />
+            </div>
+            <div class="card-info">
+              <h3>Spider Plant</h3>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="card-image">
+              <img src="images/plant_02.jpg" alt="Monstera Deliciosa with large leaves" />
+            </div>
+            <div class="card-info">
+              <h3>Monstera Deliciosa</h3>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="card-image">
+              <img src="images/plant_03.jpg" alt="Tall Snake Plant in a terracotta pot" />
+            </div>
+            <div class="card-info">
+              <h3>Snake Plant</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="plant_match_maker" id="match-maker">
+        <div class="match-wrapper">
+          <div class="match-info">
+            <h2>Find Your Perfect Match</h2>
+            <p>
+              Answer a few quick questions about your space and habits, and
+              we'll recommend the best leafy companions for your lifestyle.
+            </p>
+          </div>
+
+          <div class="match-quiz">
+            <form action="#">
+              <div class="quiz-question">
+                <label for="sunlight">1. How is the lighting in your space?</label>
+                <select id="sunlight" name="sunlight">
+                  <option value="low">Low Light (Mostly shaded)</option>
+                  <option value="medium">Medium Light (Bright but indirect)</option>
+                  <option value="high">High Light (Direct, sunny windows)</option>
+                </select>
+              </div>
+
+              <div class="quiz-question">
+                <label for="watering">2. How often do you want to water?</label>
+                <select id="watering" name="watering">
+                  <option value="often">I love watering! (Weekly)</option>
+                  <option value="sometimes">I do my best (Every 2 weeks)</option>
+                  <option value="rarely">I'm forgetful (Once a month)</option>
+                </select>
+              </div>
+
+              <div class="quiz-question">
+                <label for="pets">3. Do you have pets?</label>
+                <select id="pets" name="pets">
+                  <option value="yes">Yes, I need pet-safe plants</option>
+                  <option value="no">No pets here</option>
+                </select>
+              </div>
+
+              <button type="button" class="btn primary-btn">
+                Reveal My Plant
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact banner">
+        <div class="banner-content">
+          <h2>Need Expert Plant Advice?</h2>
+          <p>
+            Join our community! Subscribe to our newsletter for weekly plant
+            care tips, or reach out to our botanical team.
+          </p>
+          <form class="subscribe-form" action="#">
+            <input type="email" placeholder="Enter your email address" required />
+            <button type="submit" class="btn primary-btn">Subscribe</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-section brand">
+          <h3>Plant Match Maker</h3>
+          <p>Bringing greenery into your life, one perfect match at a time.</p>
+        </div>
+
+        <div class="footer-section links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Plant Match Maker. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
